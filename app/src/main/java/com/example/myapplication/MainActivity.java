@@ -8,8 +8,16 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+/**
+ * Main entry activity for the app.
+ */
 public class MainActivity extends AppCompatActivity {
 
+    /**
+     * Initializes the activity layout and applies system bar insets.
+     *
+     * @param savedInstanceState saved activity state
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -22,6 +30,5 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 }
-
 
 

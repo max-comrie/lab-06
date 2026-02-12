@@ -16,9 +16,9 @@ public class City implements Comparable<City> {
      * @param city the city name
      * @param province the province name
      */
-    City(String city, String province) {
-        this.city = city;
-        this.province = province;
+    public City(String city, String province) {
+        this.city = Objects.requireNonNull(city, "city must not be null");
+        this.province = Objects.requireNonNull(province, "province must not be null");
     }
 
     /**
@@ -36,7 +36,7 @@ public class City implements Comparable<City> {
      * @param city the new city name
      */
     public void setCity(String city) {
-        this.city = city;
+        this.city = Objects.requireNonNull(city, "city must not be null");
     }
 
     /**
@@ -54,7 +54,7 @@ public class City implements Comparable<City> {
      * @param province the new province name
      */
     public void setProvince(String province) {
-        this.province = province;
+        this.province = Objects.requireNonNull(province, "province must not be null");
     }
 
     /**

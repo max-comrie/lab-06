@@ -58,7 +58,7 @@ public class CityListTest {
         City city = new City("Regina", "Saskatchewan");
         cityList.add(city);
 
-        cityList.delete(city);
+        cityList.delete(new City("Regina", "Saskatchewan"));
 
         assertFalse(cityList.hasCity(city));
         assertEquals(1, cityList.countCities());
@@ -80,6 +80,35 @@ public class CityListTest {
         cityList.add(new City("Edmonton", "Alberta"));
         cityList.add(new City("Regina", "Saskatchewan"));
         assertEquals(2, cityList.countCities());
+    }
+
+    @Test
+    void testCityEqualsAndHashCode() {
+        City one = new City("Calgary", "Alberta");
+        City two = new City("Calgary", "Alberta");
+
+        assertEquals(one, two);
+        assertEquals(one.hashCode(), two.hashCode());
+    }
+
+    @Test
+    void testGetCitiesReturnsCopy() {
+        CityList cityList = mockCityList();
+
+        cityList.getCities().clear();
+
+        assertEquals(1, cityList.countCities());
+    }
+
+    @Test
+    void testNullCityRejected() {
+        CityList cityList = new CityList();
+
+        assertThrows(NullPointerException.class, () -> cityList.add(null));
+        assertThrows(NullPointerException.class, () -> cityList.hasCity(null));
+        assertThrows(NullPointerException.class, () -> cityList.delete(null));
+        assertThrows(NullPointerException.class, () -> new City(null, "AB"));
+        assertThrows(NullPointerException.class, () -> new City("Edmonton", null));
     }
 
 }

@@ -4,6 +4,7 @@ package com.example.myapplication;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Maintains a collection of {@link City} objects.
@@ -23,8 +24,9 @@ public class CityList {
      * @param city This is a candidate city to add
      */
     public void add(City city){
+        Objects.requireNonNull(city, "city must not be null");
         if (cities.contains(city)) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("City already exists in the list.");
         }
         cities.add(city);
     }
@@ -36,6 +38,7 @@ public class CityList {
      * @return true if the city is present
      */
     public boolean hasCity(City city) {
+        Objects.requireNonNull(city, "city must not be null");
         return cities.contains(city);
     }
 
@@ -46,8 +49,9 @@ public class CityList {
      * @throws IllegalArgumentException when the city is not in the list
      */
     public void delete(City city) {
+        Objects.requireNonNull(city, "city must not be null");
         if (!cities.remove(city)) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("City not found in the list.");
         }
     }
 
